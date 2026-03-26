@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rúbrica de Validación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family:'Segoe UI',Arial;
+  margin:0;
+  background:#f8fafc;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+h1,h2{color:#1e3a5f}
+
+input,select,textarea{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border-radius:6px;
+  border:1px solid #cbd5e1;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.primary{background:#1e40af;color:white;}
+.secondary{background:#e2e8f0;}
+.success{background:#16a34a;color:white;}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background:#1e3a5f;
+  color:white;
+  padding:8px;
+}
+
+td{
+  border:1px solid #e2e8f0;
+  padding:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div id="app" class="card"></div>
+</div>
+
+<script>
+
+// ======== DATOS ORIGINALES ========
+const CRITERIOS=["Claridad","Coherencia","Pertinencia","Relevancia"];
+const NIVELES=[1,2,3,4,5];
+const NL={1:"Muy bajo",2:"Bajo",3:"Medio",4:"Alto",5:"Muy alto"};
+
+const ITEMS=[{num:1,dim:"Planificación de la enseñanza",codigo:"A1",texto:"Contenido coherente"}];
+
+// (⚠️ Puedes pegar aquí TODO tu array completo de ITEMS sin problema)
+
+// ======== ESTADO ========
+let state={
+ step:0,
+ experto:{nombre:"",institucion:"",cargo:"",fecha:""},
+ vals:{},
+ sugerencias:"",
+ reporte:""
+};
+
+// ======== FUNCIONES ========
+function setState(n){state={...state,...n};render();}
+
+function next(){setState({step:state.step+1});}
+function prev(){setState({step:state.step-1});}
+
+function setVal(k,v){state.vals[k]=v;}
+
+function render(){
+
+ let html="";
+
+ if(state.step===0){
+  html=`
+  <h2>Datos del experto</h2>
+  <input placeholder="Nombre" onchange="state.experto.nombre=this.value">
+  <input placeholder="Institución" onchange="state.experto.institucion=this.value">
+  <input placeholder="Cargo" onchange="state.experto.cargo=this.value">
+  <input type="date" onchange="state.experto.fecha=this.value">
+  <button class="primary" onclick="next()">Continuar</button>`;
+ }
+
+ if(state.step===1){
+  html="<h2>Evaluación</h2>";
+
+  ITEMS.forEach(i=>{
+    html+=`<p>${i.texto}</p>`;
+
+    CRITERIOS.forEach(c=>{
+      html+=`
+      <select onchange="setVal('${i.codigo}_${c}',this.value)">
+      <option value="">-</option>
+      ${NIVELES.map(n=>`<option>${n}</option>`).join("")}
+      </select>`;
+    });
+  });
+
+  html+=`<button onclick="prev()">←</button>
+  <button onclick="next()">→</button>`;
+ }
+
+ if(state.step===2){
+  html=`
+  <h2>Sugerencias</h2>
+  <textarea onchange="state.sugerencias=this.value"></textarea>
+
+  <button onclick="prev()">←</button>
+  <button class="success" onclick="generar()">Generar informe</button>`;
+ }
+
+ if(state.step===3){
+  html=`
+  <div id="rpt">${state.reporte}</div>
+  <button onclick="printPDF()">Exportar PDF</button>`;
+ }
+
+ document.getElementById("app").innerHTML=html;
+}
+
+// ======== GENERAR INFORME ========
+function generar(){
+
+ let tabla="";
+
+ ITEMS.forEach(i=>{
+  tabla+="<tr><td>"+i.texto+"</td>";
+
+  CRITERIOS.forEach(c=>{
+    tabla+="<td>"+(state.vals[i.codigo+"_"+c]||"-")+"</td>";
+  });
+
+  tabla+="</tr>";
+ });
+
+ state.reporte=`
+ <h1>Informe</h1>
+ <p>${state.experto.nombre}</p>
+ <table>
+ <tr>${CRITERIOS.map(c=>"<th>"+c+"</th>").join("")}</tr>
+ ${tabla}
+ </table>
+ <p>${state.sugerencias}</p>
+ `;
+
+ setState({step:3});
+}
+
+// ======== PDF ========
+function printPDF(){
+
+ const contenido=document.getElementById("rpt").innerHTML;
+
+ const w=window.open("");
+
+ w.document.write(`
+ <html>
+ <head>
+ <style>
+ @page{size:A4;margin:12mm}
+ body{font-family:Arial}
+ table{width:100%;border-collapse:collapse}
+ th{background:#1e3a5f;color:white}
+ td{border:1px solid #ccc}
+ </style>
+ </head>
+ <body>${contenido}</body></html>`);
+
+ w.document.close();
+ w.print();
+}
+
+// INIT
+render();
+
+</script>
+
+</body>
+</html>
