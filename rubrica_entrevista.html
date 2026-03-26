@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rúbrica Validación – Entrevista</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:13px;min-height:100vh}
+.hdr{background:#fff;text-align:center;padding:24px 36px 16px;border-bottom:1px solid #e0e0e0}
+.hdr .inst{font-size:10.5px;letter-spacing:2px;color:#777;text-transform:uppercase;margin-bottom:8px}
+.hdr h1{font-size:18px;font-weight:700;color:#1a237e;line-height:1.4;max-width:820px;margin:0 auto 6px}
+.hdr .sub{font-size:12.5px;color:#888;font-style:italic}
+.tabs{display:flex;gap:8px;padding:14px 24px;background:#f0f2f5;flex-wrap:wrap;border-bottom:1px solid #e0e0e0}
+.tab{padding:8px 16px;border-radius:20px;font-size:12.5px;cursor:pointer;border:1.5px solid #c5cae9;background:#fff;color:#666;transition:all .2s}
+.tab.active{background:#1a237e;color:#fff;border-color:#1a237e;font-weight:700}
+.page{display:none;padding:24px;max-width:920px;margin:0 auto}
+.page.active{display:block}
+.info-box{background:#fff;border-radius:8px;padding:22px;margin-bottom:18px;border:1px solid #e0e0e0}
+.info-box h2{font-size:14.5px;color:#333;margin-bottom:14px;font-weight:700}
+.obj-card{background:#e8f4fd;border-left:4px solid #1565c0;border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.obj-label{font-size:10px;font-weight:700;color:#1565c0;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.obj-card p,.obj-card li{font-size:13px;color:#1a1a2e;line-height:1.6}
+.obj-card ul{padding-left:16px}
+.scale-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.scale-table th{background:#1a237e;color:#fff;padding:9px 12px;text-align:left}
+.scale-table td{padding:9px 12px;border-bottom:1px solid #eee}
+.scale-table tr:nth-child(even) td{background:#f9f9f9}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:11.5px;color:#666}
+.form-group input{border:1px solid #ccc;border-radius:6px;padding:9px 12px;font-size:13.5px;outline:none;font-family:inherit}
+.form-group input:focus{border-color:#1a237e}
+.block-hdr{border-radius:8px 8px 0 0;padding:11px 16px;font-size:13px;font-weight:700;color:#fff;margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+.bavg-badge{background:rgba(255,255,255,.2);border-radius:12px;padding:2px 10px;font-size:12px}
+.item-card{background:#fff;border:1px solid #e0e0e0;border-top:none;padding:15px 16px}
+.item-card:last-of-type{border-radius:0 0 8px 8px}
+.item-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.item-num{border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.item-text{font-size:13px;line-height:1.5;color:#222}
+.open-tag{font-size:10.5px;color:#7c4dff;font-style:italic;margin-bottom:5px}
+.crit-row{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end}
+.crit-row label{font-size:11px;color:#777;display:block;margin-bottom:3px}
+.crit-row select{width:100%;border:1.5px solid #ccc;border-radius:5px;padding:6px 7px;font-size:12px;outline:none;background:#fff;cursor:pointer;transition:all .2s}
+.sc-1{background:#ffebee!important;border-color:#e53935!important;color:#b71c1c!important;font-weight:700}
+.sc-2{background:#fff3e0!important;border-color:#fb8c00!important;color:#e65100!important;font-weight:700}
+.sc-3{background:#fffde7!important;border-color:#f9a825!important;color:#795548!important;font-weight:700}
+.sc-4{background:#e8f5e9!important;border-color:#43a047!important;color:#1b5e20!important;font-weight:700}
+.sc-5{background:#e3f2fd!important;border-color:#1e88e5!important;color:#0d47a1!important;font-weight:700}
+.iavg-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.iavg-wrap label{font-size:11px;color:#777}
+.iavg-badge{display:inline-block;border-radius:6px;padding:5px 8px;font-size:13px;font-weight:700;min-width:46px;text-align:center;background:#f5f5f5;color:#aaa}
+.iavg-1{background:#ffebee;color:#b71c1c}.iavg-2{background:#fff3e0;color:#e65100}
+.iavg-3{background:#fffde7;color:#795548}.iavg-4{background:#e8f5e9;color:#1b5e20}
+.iavg-5{background:#e3f2fd;color:#0d47a1}
+.clr-btn{background:none;border:none;color:#bbb;font-size:12px;cursor:pointer;margin-top:8px}
+.clr-btn:hover{color:#e53935}
+.obs-inp{width:100%;border:1px solid #ddd;border-radius:5px;padding:7px 10px;font-size:12.5px;margin-top:10px;outline:none;font-family:inherit}
+.gtable{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e0e0e0}
+.gtable th{background:#263238;color:#fff;padding:10px 13px;text-align:left}
+.gtable td{padding:10px 13px;border-bottom:1px solid #eee;vertical-align:middle}
+.gtable tr:last-child td{border-bottom:none}
+.gtable select{border:1.5px solid #ccc;border-radius:5px;padding:6px 9px;font-size:13px;outline:none;cursor:pointer;min-width:130px}
+.gtable input{border:1px solid #ddd;border-radius:5px;padding:6px 9px;font-size:12.5px;width:100%;outline:none;font-family:inherit}
+.gavg-row{background:#e8eaf6;text-align:right;padding:12px 16px;font-weight:700;font-size:13.5px;color:#1a237e;border-radius:0 0 8px 8px}
+.sug-area{width:100%;min-height:160px;border:1px solid #ccc;border-radius:8px;padding:14px;font-size:13.5px;font-family:inherit;outline:none;resize:vertical}
+.btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.btn{padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:background .2s}
+.btn-prev{background:#e0e0e0;color:#333}.btn-prev:hover{background:#bdbdbd}
+.btn-next{background:#1a237e;color:#fff}.btn-next:hover{background:#283593}
+.btn-dl{background:#1565c0;color:#fff;font-size:14px;padding:11px 28px}.btn-dl:hover{background:#0d47a1}
+
+/* ── A4 REPORT ── */
+.a4-wrap{background:#fff;width:100%;max-width:210mm;margin:0 auto;padding:12mm;font-size:11px;color:#1a1a2e;border:1px solid #ccc;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.a4-hdr{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin:-12mm -12mm 10px -12mm}
+.a4-hdr-l{flex:1}
+.a4-sup{font-size:8px;letter-spacing:2px;opacity:.75;text-transform:uppercase;margin-bottom:4px}
+.a4-title{font-size:13px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.a4-olbl{font-size:8px;font-weight:700;color:#90caf9;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.a4-op,.a4-li{font-size:10px;opacity:.9;line-height:1.45}
+.a4-ul{padding-left:12px;margin-top:2px}
+.a4-stats{display:flex;flex-direction:column;gap:6px;min-width:90px}
+.a4-stat{background:rgba(255,255,255,.15);border-radius:6px;padding:8px 10px;text-align:center}
+.a4-sv{font-size:18px;font-weight:700}.a4-sl{font-size:9px;opacity:.8;margin-top:1px}
+.a4-exp{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #e8eaf6;background:#fff;margin-bottom:8px}
+.a4-ec{padding:7px 10px;border-right:1px solid #eee}
+.a4-ec:last-child{border-right:none}
+.a4-el{font-size:8px;font-weight:700;letter-spacing:1px;color:#aaa;text-transform:uppercase;margin-bottom:2px}
+.a4-ev{font-size:11px;color:#1a1a2e}
+.a4-scale{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #eee;margin-bottom:8px;flex-wrap:wrap}
+.bdg{padding:2px 7px;border-radius:12px;font-size:9px;font-weight:700;color:#fff;display:inline-block}
+.bd1{background:#e53935}.bd2{background:#fb8c00}.bd3{background:#fdd835;color:#333}.bd4{background:#43a047}.bd5{background:#1e88e5}
+.a4-panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.a4-panel{border:1px solid #e0e0e0;border-radius:6px;padding:10px}
+.a4-ptitle{font-size:10px;font-weight:700;color:#333;margin-bottom:6px}
+.a4-dr{display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid #f5f5f5}
+.a4-dr:last-child{border-bottom:none}
+.a4-dn{flex:1;font-size:10px;color:#444}
+.a4-dv{font-size:10px;font-weight:700;padding:1px 7px;border-radius:4px}
+.a4-gen{margin-top:6px;border-top:2px solid #e0e0e0;padding-top:6px;display:flex;align-items:center;gap:5px}
+.a4-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.a4-tbl th{background:#f5f5f5;padding:5px 6px;font-weight:600;color:#666;text-align:center;border-bottom:1px solid #e0e0e0}
+.a4-tbl th:nth-child(2){text-align:left}
+.a4-tbl td{padding:5px 6px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.a4-tbl tr:last-child td{border-bottom:none}
+.a4-tbl td:first-child{text-align:center;color:#aaa;width:16px}
+.a4-gtbl{width:100%;border-collapse:collapse;font-size:10px}
+.a4-gtbl th{background:#f5f5f5;padding:5px 8px;font-weight:600;color:#666;text-align:left;border-bottom:1px solid #e0e0e0}
+.a4-gtbl td{padding:6px 8px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.a4-gtbl tr:last-child td{border-bottom:none}
+.a4-gavg{background:#e8eaf6;display:flex;justify-content:space-between;padding:7px 10px;font-weight:700;font-size:11px}
+.a4-sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.a4-sline{border-bottom:1px solid #333;margin-top:24px;margin-bottom:4px}
+.a4-slb{font-size:9.5px;color:#777}
+.a4-foot{text-align:center;font-size:8.5px;color:#bbb;letter-spacing:1px;text-transform:uppercase;margin-top:10px}
+
+@media print{
+  body{background:#fff!important}
+  .no-print{display:none!important}
+  .page{display:none!important}
+  #page5{display:block!important;padding:0!important}
+  .a4-wrap{width:100%;max-width:100%;margin:0;padding:10mm;border:none;box-shadow:none}
+  .a4-hdr{margin:-10mm -10mm 10px -10mm}
+  @page{size:A4;margin:0}
+}
+@media(max-width:600px){.form-grid,.a4-panels,.a4-exp{grid-template-columns:1fr}.crit-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="hdr no-print">
+  <div class="inst">Universidad Particular Internacional SEK · Ecuador</div>
+  <h1>Modelo tecno-pedagógico para encuentros síncronos como eje de una experiencia estudiantil positiva en graduados de posgrados de educación en la Universidad Particular Internacional SEK – Ecuador</h1>
+  <div class="sub">Rúbrica de Validación de Expertos – Entrevista semiestructurada</div>
+</div>
+<div class="tabs no-print">
+  <div class="tab active" id="tab1" onclick="goTo(1)">1. Datos del experto</div>
+  <div class="tab" id="tab2" onclick="goTo(2)">2. Evaluación por ítem</div>
+  <div class="tab" id="tab3" onclick="goTo(3)">3. Evaluación global</div>
+  <div class="tab" id="tab4" onclick="goTo(4)">4. Sugerencias</div>
+  <div class="tab" id="tab5" onclick="goTo(5)">5. Informe final</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active no-print" id="page1">
+  <div class="info-box">
+    <h2>Información general de la investigación</h2>
+    <div class="obj-card"><div class="obj-label">Objetivo General</div>
+      <p>Diseñar un modelo tecno-pedagógico para encuentros síncronos como eje de una experiencia estudiantil positiva en graduados de posgrados de educación en la UISEK.</p></div>
+    <div class="obj-card"><div class="obj-label">Objetivos Específicos</div>
+      <ul><li>Diagnosticar la situación actual de los graduados de los programas de posgrado en Educación de la UISEK respecto del encuentro síncrono y la experiencia estudiantil positiva.</li>
+      <li>Analizar los fundamentos teóricos, referenciales y estructurales para un modelo tecno-pedagógico orientado a la construcción de una experiencia estudiantil positiva.</li>
+      <li>Estructurar los componentes del modelo tecno-pedagógico que considera los encuentros síncronos como eje fundamental para la experiencia estudiantil positiva en los posgrados de la UISEK.</li></ul></div>
+  </div>
+  <div class="info-box">
+    <h2>Datos del experto evaluador</h2>
+    <div class="form-grid">
+      <div class="form-group"><label>Nombre completo</label><input type="text" id="e_nom"/></div>
+      <div class="form-group"><label>Institución</label><input type="text" id="e_inst"/></div>
+      <div class="form-group"><label>Cargo / Especialidad</label><input type="text" id="e_cargo"/></div>
+      <div class="form-group"><label>Fecha de evaluación</label><input type="date" id="e_fecha"/></div>
+    </div>
+  </div>
+  <div class="info-box">
+    <h2>Escala de valoración</h2>
+    <table class="scale-table"><thead><tr><th>Valor</th><th>Nivel</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>Muy bajo</td><td>Problemas importantes. Se recomienda eliminar o reformular.</td></tr>
+      <tr><td><b>2</b></td><td>Bajo</td><td>Requiere modificaciones sustanciales.</td></tr>
+      <tr><td><b>3</b></td><td>Medio</td><td>Aceptable, requiere algunos ajustes.</td></tr>
+      <tr><td><b>4</b></td><td>Alto</td><td>Adecuado, podría mejorarse levemente.</td></tr>
+      <tr><td><b>5</b></td><td>Muy alto</td><td>Claro, pertinente y representa adecuadamente la dimensión.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="btn-row"><span></span><button class="btn btn-next" onclick="goTo(2)">Continuar →</button></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page no-print" id="page2">
+  <div id="items-ct"></div>
+  <div class="btn-row">
+    <button class="btn btn-prev" onclick="goTo(1)">← Anterior</button>
+    <button class="btn btn-next" onclick="goTo(3)">Continuar →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page no-print" id="page3">
+  <div class="info-box">
+    <h2>Evaluación global del instrumento</h2>
+    <table class="gtable"><thead><tr><th>Criterio</th><th>Valoración</th><th>Observaciones</th></tr></thead>
+    <tbody id="gb"></tbody></table>
+    <div class="gavg-row">Promedio global: <span id="gavg-lbl">—</span></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-prev" onclick="goTo(2)">← Anterior</button>
+    <button class="btn btn-next" onclick="goTo(4)">Continuar →</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page no-print" id="page4">
+  <div class="info-box">
+    <h2>Sugerencias del experto</h2>
+    <textarea class="sug-area" id="sugerencias" placeholder="Escriba aquí sus sugerencias, recomendaciones o ajustes propuestos..."></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-prev" onclick="goTo(3)">← Anterior</button>
+    <button class="btn btn-next" onclick="goTo(5)">Ver informe →</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <div class="btn-row no-print" style="max-width:210mm;margin:0 auto 16px auto">
+    <button class="btn btn-prev" onclick="goTo(4)">← Anterior</button>
+    <button class="btn btn-dl" onclick="printReport()">🖨️ Guardar como PDF / Imprimir</button>
+  </div>
+  <div class="a4-wrap" id="rpt"></div>
+</div>
+
+<script>
+var BL=[
+  {id:0,ic:'🔵',col:'#3949ab',ti:'Bloque 1: Sentido del encuentro síncrono',it:[
+    {n:1,tx:'¿Qué significó para ti participar en los encuentros síncronos durante tu formación de posgrado?',op:false},
+    {n:2,tx:'¿Qué crees que aporta el encuentro síncrono que no puede aportar otro tipo de interacción virtual?',op:false}]},
+  {id:1,ic:'🟣',col:'#7b1fa2',ti:'Bloque 2: Fundamentos pedagógicos percibidos',it:[
+    {n:3,tx:'¿Cómo interpretas el tipo de enseñanza que se promovía en los encuentros síncronos?',op:false},
+    {n:4,tx:'¿Sientes que hubo una intención pedagógica clara en cómo se estructuraban y desarrollaban esas sesiones?',op:false}]},
+  {id:2,ic:'🟢',col:'#00695c',ti:'Bloque 3: Relación docente-estudiante',it:[
+    {n:5,tx:'¿Cómo describirías el vínculo que se generó con tus docentes durante las sesiones en vivo?',op:false},
+    {n:6,tx:'¿Qué impacto tuvo esa relación en tu proceso de aprendizaje o motivación?',op:false}]},
+  {id:3,ic:'🟠',col:'#e65100',ti:'Bloque 4: Transformación de la experiencia',it:[
+    {n:7,tx:'¿Cómo cambió tu forma de aprender o de asumir tu rol como estudiante a partir de esta modalidad sincrónica?',op:false},
+    {n:8,tx:'¿Recuerdas alguna clase o encuentro que haya tenido un impacto especial en ti? ¿Por qué?',op:true}]},
+  {id:4,ic:'🩷',col:'#ad1457',ti:'Bloque 5: Satisfacción formativa (visión integral)',it:[
+    {n:9,tx:'¿Cuál fue tu nivel de satisfacción general con las clases sincrónicas? ¿Qué elementos influyeron más en ello?',op:false},
+    {n:10,tx:'¿Qué elementos valoraste más (o menos) durante tu proceso formativo en este tipo de encuentros?',op:false}]},
+  {id:5,ic:'⬛',col:'#37474f',ti:'Bloque 6: Elementos para el diseño del modelo',it:[
+    {n:11,tx:'Si pudieras proponer un modelo ideal para el encuentro síncrono, ¿qué elementos no deberían faltar?',op:false},
+    {n:12,tx:'¿Qué recomendarías incluir, mejorar o eliminar en el diseño de un modelo tecno-pedagógico para posgrados online?',op:false}]}
+];
+var CR=['Claridad','Coherencia','Pertinencia','Relevancia'];
+var GC=['Pertinencia del instrumento respecto al objetivo de la investigación','Coherencia entre bloques e ítems de la entrevista','Claridad general de las preguntas','Adecuación del instrumento para explorar la experiencia estudiantil en encuentros síncronos'];
+var LB={1:'1 – Muy bajo',2:'2 – Bajo',3:'3 – Medio',4:'4 – Alto',5:'5 – Muy alto'};
+var LV=['','Muy bajo','Bajo','Medio','Alto','Muy alto'];
+var SO='<option value="">—</option>'+[1,2,3,4,5].map(function(v){return '<option value="'+v+'">'+LB[v]+'</option>';}).join('');
+
+function av(a){var v=a.filter(function(x){return x>0});return v.length?v.reduce(function(s,x){return s+x},0)/v.length:null;}
+function fm(v){return v!=null?v.toFixed(2):'—';}
+function lv(v){if(v==null)return '—';if(v<1.5)return 'Muy bajo';if(v<2.5)return 'Bajo';if(v<3.5)return 'Medio';if(v<4.5)return 'Alto';return 'Muy alto';}
+function sBg(v){return {1:'#ffebee',2:'#fff3e0',3:'#fffde7',4:'#e8f5e9',5:'#e3f2fd'}[v]||'#f5f5f5';}
+function sTx(v){return {1:'#b71c1c',2:'#e65100',3:'#795548',4:'#1b5e20',5:'#0d47a1'}[v]||'#aaa';}
+
+function cSel(s){
+  s.className=s.className.replace(/\bsc-\d\b/g,'').trim();
+  var v=parseInt(s.value);if(v)s.classList.add('sc-'+v);
+}
+
+function buildItems(){
+  var c=document.getElementById('items-ct');
+  BL.forEach(function(b){
+    var bh=document.createElement('div');bh.className='block-hdr';bh.style.background=b.col;
+    bh.innerHTML='<span>'+b.ic+' '+b.ti+'</span><span class="bavg-badge">Promedio: <span id="ba'+b.id+'">—</span></span>';
+    c.appendChild(bh);
+    b.it.forEach(function(it){
+      var d=document.createElement('div');d.className='item-card';
+      d.innerHTML=(it.op?'<div class="open-tag">💬 Pregunta abierta / narrativa</div>':'')+
+        '<div class="item-top"><div class="item-num" style="background:'+b.col+'">'+it.n+'</div><div class="item-text">'+it.tx+'</div></div>'+
+        '<div class="crit-row">'+CR.map(function(cr){return '<div><label>'+cr+'</label><select id="s'+it.n+'_'+cr+'" onchange="cSel(this);calc()">'+SO+'</select></div>';}).join('')+
+        '<div class="iavg-wrap"><label>X̄</label><span class="iavg-badge" id="ia'+it.n+'">—</span></div></div>'+
+        '<button class="clr-btn" onclick="clr('+it.n+')">✕ Limpiar</button>'+
+        '<input class="obs-inp" id="ob'+it.n+'" placeholder="Observaciones (opcional)..."/>';
+      c.appendChild(d);
+    });
+  });
+}
+
+function buildGlobal(){
+  var tb=document.getElementById('gb');
+  GC.forEach(function(g,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+g+'</td>'+
+      '<td><select id="g'+i+'" onchange="cSel(this);calc()">'+SO+'</select></td>'+
+      '<td><input type="text" id="go'+i+'" placeholder="Observación..." style="border:1px solid #ddd;border-radius:5px;padding:5px 8px;font-size:12px;width:100%;outline:none;font-family:inherit"/></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function clr(n){
+  CR.forEach(function(cr){var s=document.getElementById('s'+n+'_'+cr);s.value='';s.className='';});
+  var b=document.getElementById('ia'+n);if(b){b.textContent='—';b.className='iavg-badge';}
+  calc();
+}
+
+function calc(){
+  var allV=[];
+  BL.forEach(function(b){
+    var bv=[];
+    b.it.forEach(function(it){
+      var vals=CR.map(function(cr){return parseFloat(document.getElementById('s'+it.n+'_'+cr).value)||0;});
+      var a=av(vals);if(a!=null){bv.push(a);allV.push(a);}
+      var bd=document.getElementById('ia'+it.n);
+      if(bd){bd.textContent=fm(a);bd.className='iavg-badge'+(a?' iavg-'+Math.round(a):'');}
+    });
+    var ba=av(bv);var el=document.getElementById('ba'+b.id);if(el)el.textContent=fm(ba);
+  });
+  var gv=GC.map(function(_,i){return parseFloat(document.getElementById('g'+i).value)||0;});
+  var ga=av(gv);
+  var gl=document.getElementById('gavg-lbl');if(gl)gl.textContent=ga!=null?fm(ga)+' – '+lv(ga):'—';
+}
+
+var cur=1;
+function goTo(n){
+  document.getElementById('page'+cur).classList.remove('active');
+  document.getElementById('tab'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('tab'+n).classList.add('active');
+  if(n===5)renderReport();
+  window.scrollTo(0,0);
+}
+
+function renderReport(){
+  calc();
+  var nom=document.getElementById('e_nom').value||'—';
+  var ins=document.getElementById('e_inst').value||'—';
+  var car=document.getElementById('e_cargo').value||'—';
+  var fRaw=document.getElementById('e_fecha').value;
+  var fec=fRaw?new Date(fRaw+'T00:00').toLocaleDateString('es-EC',{day:'2-digit',month:'long',year:'numeric'}):'—';
+  var sug=document.getElementById('sugerencias').value||'Sin sugerencias registradas.';
+  var allV=[];
+  var bAvgs=BL.map(function(b){
+    var bv=[];
+    b.it.forEach(function(it){var vals=CR.map(function(cr){return parseFloat(document.getElementById('s'+it.n+'_'+cr).value)||0;});var a=av(vals);if(a!=null)bv.push(a);});
+    var ba=av(bv);if(ba!=null)allV.push(ba);return ba;
+  });
+  var gen=av(allV);
+  var gv=GC.map(function(_,i){return parseFloat(document.getElementById('g'+i).value)||0;});
+  var ga=av(gv);
+  var gbg=gen?sBg(Math.round(gen)):'#f5f5f5',gtx=gen?sTx(Math.round(gen)):'#aaa';
+
+  var pAvg=BL.map(function(b,i){var v=bAvgs[i],bg=v?sBg(Math.round(v)):'#f5f5f5',tx=v?sTx(Math.round(v)):'#aaa';
+    return '<div class="a4-dr"><span class="a4-dn">'+b.ic+' '+b.ti.replace(/Bloque \d+: /,'')+'</span><span class="a4-dv" style="background:'+bg+';color:'+tx+'">'+fm(v)+'</span></div>';}).join('');
+
+  var pLv=BL.map(function(b,i){var v=bAvgs[i],bg=v?sBg(Math.round(v)):'#f5f5f5',tx=v?sTx(Math.round(v)):'#aaa';
+    return '<div class="a4-dr"><span class="a4-dn">'+b.ic+' '+b.ti.replace(/Bloque \d+: /,'')+'</span><span class="a4-dv" style="background:'+bg+';color:'+tx+'">'+fm(v)+' · '+lv(v)+'</span></div>';}).join('');
+
+  var det=BL.map(function(b,bi){
+    var rows=b.it.map(function(it){
+      var vs=CR.map(function(cr){return document.getElementById('s'+it.n+'_'+cr).value||'—';});
+      var nums=vs.map(function(v){return parseFloat(v)||0;});var a=av(nums);var obsTxt=document.getElementById('ob'+it.n).value||'';
+      return '<tr><td style="text-align:center;color:#aaa;font-size:10px;padding:4px 5px;border-bottom:1px solid #f0f0f0">'+it.n+'</td>'+
+        '<td style="font-size:10px;line-height:1.35;padding:4px 5px;border-bottom:1px solid #f0f0f0;max-width:180px">'+it.tx+'</td>'+
+        vs.map(function(v){var vi=parseInt(v);return '<td style="text-align:center;font-weight:700;font-size:10px;padding:4px 5px;border-bottom:1px solid #f0f0f0;background:'+sBg(vi)+';color:'+sTx(vi)+'">'+v+'</td>';}).join('')+
+        '<td style="text-align:center;font-weight:700;font-size:10px;padding:4px 5px;border-bottom:1px solid #f0f0f0;background:'+(a?sBg(Math.round(a)):'#f5f5f5')+';color:'+(a?sTx(Math.round(a)):'#aaa')+'">'+fm(a)+'</td>'+
+        '<td style="font-size:9px;color:#777;font-style:italic;padding:4px 5px;border-bottom:1px solid #f0f0f0">'+obsTxt+'</td></tr>';
+    }).join('');
+    return '<div style="margin-bottom:8px">'+
+      '<div style="background:'+b.col+';color:#fff;padding:6px 10px;font-size:10px;font-weight:700;display:flex;justify-content:space-between">'+b.ic+' '+b.ti+'<span style="background:rgba(255,255,255,.2);border-radius:8px;padding:1px 7px;font-size:9.5px">Promedio: '+fm(bAvgs[bi])+'</span></div>'+
+      '<table class="a4-tbl"><thead><tr style="background:#f5f5f5"><th>#</th><th style="text-align:left">Ítem</th>'+CR.map(function(c){return '<th>'+c+'</th>';}).join('')+'<th>X̄</th><th style="text-align:left">Obs.</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }).join('');
+
+  var gRows=GC.map(function(g,i){
+    var v=document.getElementById('g'+i).value||'—';var vi=parseInt(v);var o=document.getElementById('go'+i).value||'';
+    return '<tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;font-size:10px">'+g+'</td>'+
+      '<td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:700;background:'+sBg(vi)+';color:'+sTx(vi)+'">'+v+'</td>'+
+      '<td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;text-align:center;font-size:10px;color:#666">'+(vi?LV[vi]:'—')+'</td>'+
+      '<td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;font-size:9.5px;color:#777;font-style:italic">'+o+'</td></tr>';
+  }).join('');
+
+  document.getElementById('rpt').innerHTML=
+    '<div class="a4-hdr"><div class="a4-hdr-l">'+
+      '<div class="a4-sup">Universidad Particular Internacional SEK · Ecuador · Validación de Expertos</div>'+
+      '<div class="a4-title">Modelo tecno-pedagógico para encuentros síncronos como eje de una experiencia estudiantil positiva en graduados de posgrados de educación en la Universidad Particular Internacional SEK – Ecuador</div>'+
+      '<div class="a4-olbl">Objetivo General</div>'+
+      '<div class="a4-op" style="margin-bottom:6px">Diseñar un modelo tecno-pedagógico para encuentros síncronos como eje de una experiencia estudiantil positiva en graduados de posgrados de educación en la UISEK.</div>'+
+      '<div class="a4-olbl">Objetivos Específicos</div>'+
+      '<ol class="a4-ul"><li class="a4-li">Diagnosticar la situación actual de los graduados de los programas de posgrado en Educación de la UISEK respecto del encuentro síncrono y la experiencia estudiantil positiva.</li>'+
+      '<li class="a4-li">Analizar los fundamentos teóricos, referenciales y estructurales para un modelo tecno-pedagógico orientado a la construcción de una experiencia estudiantil positiva.</li>'+
+      '<li class="a4-li">Estructurar los componentes del modelo tecno-pedagógico para los posgrados de la UISEK.</li></ol></div>'+
+      '<div class="a4-stats"><div class="a4-stat"><div class="a4-sv">'+fm(gen)+'</div><div class="a4-sl">Promedio ítems</div></div>'+
+      '<div class="a4-stat"><div class="a4-sv">'+fm(ga)+'</div><div class="a4-sl">Val. global</div></div></div></div>'+
+    '<div class="a4-exp">'+[['Experto evaluador',nom],['Institución',ins],['Cargo / Especialidad',car],['Fecha',fec]].map(function(p){return '<div class="a4-ec"><div class="a4-el">'+p[0]+'</div><div class="a4-ev">'+p[1]+'</div></div>';}).join('')+'</div>'+
+    '<div class="a4-scale"><span style="font-size:9px;font-weight:700;color:#666">ESCALA:</span>'+
+      '<span class="bdg bd1">1 – Muy bajo</span><span class="bdg bd2">2 – Bajo</span><span class="bdg bd3">3 – Medio</span><span class="bdg bd4">4 – Alto</span><span class="bdg bd5">5 – Muy alto</span>'+
+      '<span style="margin-left:auto;font-size:9px;color:#aaa;font-style:italic">Criterios: Claridad · Coherencia · Pertinencia · Relevancia</span></div>'+
+    '<div class="a4-panels"><div class="a4-panel"><div class="a4-ptitle">📊 Promedio por bloque</div>'+pAvg+'</div>'+
+      '<div class="a4-panel"><div class="a4-ptitle">🎯 Nivel alcanzado por bloque</div>'+pLv+
+      '<div class="a4-gen"><span style="flex:1;font-size:10px;font-weight:700">PROMEDIO GENERAL</span>'+
+      '<span class="a4-dv" style="background:'+gbg+';color:'+gtx+'">'+fm(gen)+' · '+lv(gen)+'</span></div></div></div>'+
+    '<div style="font-size:11px;font-weight:700;color:#333;margin-bottom:4px">📋 Evaluación detallada por ítem</div>'+
+    '<div style="border:1px solid #e0e0e0;border-radius:6px;overflow:hidden;margin-bottom:10px">'+det+'</div>'+
+    '<div style="border:1px solid #e0e0e0;border-radius:6px;overflow:hidden;margin-bottom:10px">'+
+      '<div style="background:#263238;color:#fff;padding:7px 10px;font-size:11px;font-weight:700">🌐 Evaluación global del instrumento</div>'+
+      '<table class="a4-gtbl"><thead><tr><th>Criterio</th><th>Valor</th><th>Nivel</th><th>Observaciones</th></tr></thead><tbody>'+gRows+'</tbody></table>'+
+      '<div class="a4-gavg"><span>Promedio global del instrumento</span><span style="color:#1a237e;font-size:13px">'+(ga!=null?fm(ga)+' – '+lv(ga):'— —')+'</span></div></div>'+
+    '<div style="border:1px solid #e0e0e0;border-radius:6px;padding:10px;margin-bottom:10px">'+
+      '<div style="font-size:10px;font-weight:700;color:#263238;margin-bottom:5px">💬 Sugerencias del experto</div>'+
+      '<div style="font-size:10px;color:#444;line-height:1.55">'+sug+'</div></div>'+
+    '<div class="a4-sign"><div><div class="a4-slb">Firma del experto evaluador</div><div class="a4-sline"></div><div class="a4-slb">'+nom+'</div></div>'+
+      '<div style="text-align:right"><div class="a4-slb">Fecha y sello</div><div class="a4-sline"></div><div class="a4-slb" style="font-style:italic">Documento generado digitalmente</div></div></div>'+
+    '<div class="a4-foot">Universidad Particular Internacional SEK · Ecuador · Validación de Instrumento de Investigación · 2026</div>';
+}
+
+function printReport(){
+  renderReport();
+  var content=document.getElementById('rpt').innerHTML;
+  var css=document.querySelector('style').innerHTML;
+
+  var full='<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>Informe Validación Entrevista</title>'+
+    '<style>'+css+'body{background:#f0f2f5}'+
+    '.topbar{background:#fff;border-bottom:1px solid #ddd;padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:99}'+
+    '.topbar button{border:none;padding:9px 20px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}'+
+    '.dl-btn{background:#2e7d32;color:#fff}.dl-btn:hover{background:#1b5e20}'+
+    '.cl-btn{background:#e0e0e0;color:#333}'+
+    '@media print{.topbar{display:none!important}body{background:#fff}.a4-wrap{margin:0!important;border:none!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding:10mm!important}@page{size:A4;margin:0}}'+
+    '</style></head><body>'+
+    '<div class="topbar">'+
+    '<button class="cl-btn" onclick="document.getElementById(\'print-overlay\').remove()">← Volver</button>'+
+    '<button class="dl-btn" onclick="downloadHTML()">⬇️ Descargar HTML</button>'+
+    '</div>'+
+    '<div class="a4-wrap" style="margin:16px auto">'+content+'</div>'+
+    '<script>'+
+    'function downloadHTML(){'+
+    '  var html=document.documentElement.outerHTML;'+
+    '  var blob=new Blob([html],{type:"text/html;charset=utf-8"});'+
+    '  var url=URL.createObjectURL(blob);'+
+    '  var a=document.createElement("a");'+
+    '  a.href=url;a.download="Informe_Validacion_Entrevista.html";'+
+    '  document.body.appendChild(a);a.click();'+
+    '  setTimeout(function(){URL.revokeObjectURL(url);document.body.removeChild(a);},1000);'+
+    '}'+
+    '<\/script>'+
+    '</body></html>';
+
+  var overlay=document.createElement('div');
+  overlay.id='print-overlay';
+  overlay.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#fff';
+
+  var ifr=document.createElement('iframe');
+  ifr.style.cssText='flex:1;border:none;width:100%;height:100%';
+  ifr.srcdoc=full;
+
+  overlay.appendChild(ifr);
+  document.body.appendChild(overlay);
+}
+
+buildItems();
+buildGlobal();
+</script>
+</body>
+</html>
